@@ -83,4 +83,33 @@ Executed in Protégé's **DL Query** tab with **HermiT** active (`Instances` che
 1. **Retrieve all plastic waste items:**
    ```manchester
    Waste and (hasMaterial some PlasticMaterial)
+2. **Retrieve all glass waste items:**
+   `Waste and (hasMaterial some GlassMaterial)`
+3. **Retrieve items assigned to the Paper Recycling Bin:**
+   `disposalMethod value "Paper Recycling Bin"`
 
+---
+
+## 💡 Practical Implementation Tips & Lessons Learned (Tricks)
+
+During the development and testing of this ontology in Protégé, several important modeling practices and tool behaviors were addressed:
+
+1. **`Equivalent To` vs. `SubClass Of` Distinction:**
+   * Placing material conditions under `SubClass Of` alone does **not** trigger automatic instance classification. Using `Equivalent To` provides the necessary and sufficient condition required for `HermiT` to infer class membership.
+2. **Non-Destructive Fact Change Testing:**
+   * Instead of altering primary domain examples (e.g., changing `plastic_bottle_01` to glass, which creates a naming-vs-type mismatch), a dedicated neutral individual (`test_item_01`) was used to demonstrate dynamic reclassification cleanly.
+3. **Ontology IRI Prefix Handling in DL Queries:**
+   * When an ontology uses an active session IRI prefix (e.g., `untitled-ontology-7:`), bare entity names trigger syntax errors in the `DL Query` parser. Using Protégé's auto-complete shortcut (**`Ctrl + Space`**) ensures exact prefixed entity resolution.
+4. **Reasoner Synchronization Lifecycle:**
+   * Any structural edit or assertion update puts the reasoner out of sync; running **`Reasoner -> Synchronize reasoner` (`Ctrl + R`)** is essential before executing DL Queries or inspecting inferred types.
+5. **Enforcing Mutual Exclusivity (`Disjoint Classes`):**
+   * Explicitly setting sibling classes as disjoint prevents logical ambiguity and allows the reasoner to immediately flag inconsistent assertions.
+
+---
+
+## 🚀 How to Run Locally
+1. Download and install **Protégé Desktop (5.x)**.
+2. Open `smartwasteclassifier.owl` via `File -> Open...`.
+3. From the top menu, select **`Reasoner -> HermiT`**, then click **`Reasoner -> Start reasoner`** (or **`Synchronize reasoner`**).
+4. Navigate to **`Individuals by class`** to inspect yellow-highlighted inferred types, or open **`DL Query`** to run custom class expressions.
+٥.
